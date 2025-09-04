@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metode Pembayaran - HamzOfficial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variabel CSS */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --dana: #0f8ee1;
+            --gopay: #00aeef;
+            --qris: #663399;
+            --text: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--dark);
+            animation: fadeInUp 1s ease;
+        }
+
+        /* Payment Section */
+        .payment-section {
+            padding: 3rem 0;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .payment-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .payment-header {
+            padding: 1.5rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .payment-dana {
+            background: linear-gradient(135deg, var(--dana), #0a6cad);
+        }
+
+        .payment-gopay {
+            background: linear-gradient(135deg, var(--gopay), #0088cc);
+        }
+
+        .payment-qris {
+            background: linear-gradient(135deg, var(--qris), #552a7a);
+        }
+
+        .payment-icon {
+            font-size: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .payment-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .payment-body {
+            padding: 1.5rem;
+        }
+
+        .payment-info {
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-number {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0.5rem 0;
+            padding: 0.8rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .copy-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--primary);
+        }
+
+        .copy-btn i {
+            margin-right: 0.5rem;
+        }
+
+        .payment-instruction {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 4px solid var(--warning);
+        }
+
+        .instruction-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+        }
+
+        .instruction-title i {
+            margin-right: 0.5rem;
+            color: var(--warning);
+        }
+
+        .steps {
+            list-style-type: none;
+            margin-top: 0.5rem;
+        }
+
+        .steps li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .steps li:before {
+            content: "•";
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background-color: var(--success);
+            color: white;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links {
+                margin-top: 1.5rem;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 0 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    Hamz<span>Official</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#dana">DANA</a></li>
+                    <li><a href="#gopay">GOPAY</a></li>
+                    <li><a href="#qris">QRIS</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Metode Pembayaran HamzOfficial</h1>
+            <p>Pilih metode pembayaran yang paling mudah untuk Anda. Salin nomor atau minta QRIS ke admin.</p>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="payment-section">
+        <div class="container">
+            <div class="payment-grid">
+                <!-- DANA Payment -->
+                <div class="payment-card" id="dana">
+                    <div class="payment-header payment-dana">
+                        <div class="payment-title">DANA</div>
+                        <div class="payment-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                    </div>
+                    <div class="payment-body">
+                        <div class="payment-info">
+                            <p>Transfer ke nomor DANA berikut:</p>
+                            <div class="payment-number">085382813565</div>
+                            <button class="copy-btn" data-number="085382813565">
+                                <i class="fas fa-copy"></i> Salin Nomor
+                            </button>
+                        </div>
+                        <div class="payment-instruction">
+                            <div class="instruction-title">
+                                <i class="fas fa-info-circle"></i> Cara Pembayaran via DANA
+                            </div>
+                            <ol class="steps">
+                                <li>Buka aplikasi DANA di smartphone Anda</li>
+                                <li>Pilih menu "Kirim" atau "Transfer"</li>
+                                <li>Masukkan nomor 085382813565</li>
+                                <li>Masukkan jumlah nominal pembayaran</li>
+                                <li>Konfirmasi dan masukkan PIN DANA Anda</li>
+                                <li>Simpan bukti transfer untuk konfirmasi</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GOPAY Payment -->
+                <div class="payment-card" id="gopay">
+                    <div class="payment-header payment-gopay">
+                        <div class="payment-title">GOPAY</div>
+                        <div class="payment-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                    </div>
+                    <div class="payment-body">
+                        <div class="payment-info">
+                            <p>Transfer ke nomor GOPAY berikut:</p>
+                            <div class="payment-number">085282813565</div>
+                            <button class="copy-btn" data-number="085282813565">
+                                <i class="fas fa-copy"></i> Salin Nomor
+                            </button>
+                        </div>
+                        <div class="payment-instruction">
+                            <div class="instruction-title">
+                                <i class="fas fa-info-circle"></i> Cara Pembayaran via GOPAY
+                            </div>
+                            <ol class="steps">
+                                <li>Buka aplikasi Gojek di smartphone Anda</li>
+                                <li>Pilih menu "Bayar" atau "Transfer"</li>
+                                <li>Masukkan nomor 085282813565</li>
+                                <li>Masukkan jumlah nominal pembayaran</li>
+                                <li>Konfirmasi dan selesaikan transaksi</li>
+                                <li>Simpan bukti transfer untuk konfirmasi</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QRIS Payment -->
+                <div class="payment-card" id="qris">
+                    <div class="payment-header payment-qris">
+                        <div class="payment-title">QRIS</div>
+                        <div class="payment-icon">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                    </div>
+                    <div class="payment-body">
+                        <div class="payment-info">
+                            <p>Tidak ada QRIS all payment. Hanya ada QRIS online.</p>
+                            <div class="payment-instruction">
+                                <div class="instruction-title">
+                                    <i class="fas fa-exclamation-triangle"></i> Perhatian
+                                </div>
+                                <p>Untuk pembayaran via QRIS, silakan minta ke admin agar di-generate khusus untuk transaksi Anda.</p>
+                            </div>
+                        </div>
+                        <div class="payment-instruction">
+                            <div class="instruction-title">
+                                <i class="fas fa-info-circle"></i> Cara Pembayaran via QRIS
+                            </div>
+                            <ol class="steps">
+                                <li>Hubungi admin untuk meminta QRIS pembayaran</li>
+                                <li>Admin akan mengirimkan kode QR khusus untuk transaksi Anda</li>
+                                <li>Buka aplikasi mobile banking atau e-wallet yang mendukung QRIS</li>
+                                <li>Pilih menu "Scan QR" atau "Bayar dengan QRIS"</li>
+                                <li>Scan kode QR yang diberikan admin</li>
+                                <li>Konfirmasi pembayaran dan simpan buktinya</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i> Nomor berhasil disalin!
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>HamzOfficial</h3>
+                    <p>Penyedia layanan NOKOS berbagai negara, Panel Bot WA, Jasa Banneds, dan jasa pembuatan website profesional.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontak</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://www.instagram.com/hamdan_zahira1?igsh=eHM4OGoyMDUxdnBl" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://t.me/HamzOfficial1" target="_blank"><i class="fab fa-telegram"></i> Telegram 1</a></li>
+                        <li><a href="https://t.me/HamzOffccc" target="_blank"><i class="fab fa-telegram"></i> Telegram 2</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Layanan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">NOKOS berbagai negara</a></li>
+                        <li><a href="#">Panel Bot WhatsApp</a></li>
+                        <li><a href="#">Jasa Banneds WhatsApp</a></li>
+                        <li><a href="#">Pembuatan Website</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 HamzOfficial. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Copy to clipboard functionality
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const number = this.getAttribute('data-number');
+                navigator.clipboard.writeText(number).then(() => {
+                    showNotification('Nomor berhasil disalin: ' + number);
+                }).catch(err => {
+                    showNotification('Gagal menyalin nomor: ' + err);
+                });
+            });
+        });
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = '<i class="fas fa-check-circle"></i> ' + message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
